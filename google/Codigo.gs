@@ -5,7 +5,7 @@
 const ZONA = 'America/Mexico_City';     // cámbiala si vives en otra zona horaria
 const HOJA = 'Mediciones';
 const COLS = ['ID', 'Fecha', 'Tipo', 'Sistólica', 'Diastólica', 'Pulso', 'Glucosa (mg/dL)', 'Momento', 'Nota', 'Registrado'];
-const MOMENTOS = ['ayunas', 'antes', 'despues', 'dormir', 'otro'];
+const MOMENTOS = ['ayunas', 'antes', 'desayuno', 'despues', 'cena', 'dormir', 'otro'];
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Registro de salud')
