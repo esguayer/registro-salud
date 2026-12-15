@@ -109,7 +109,9 @@ li .d{font-size:13px;color:var(--mute)}
     <label>Momento<select id="mom">
      <option value="ayunas">En ayunas</option>
      <option value="antes">Antes de comer</option>
-     <option value="despues">2 h después de comer</option>
+     <option value="desayuno">Después de desayunar</option>
+     <option value="despues">Después de comer</option>
+     <option value="cena">Después de cenar</option>
      <option value="dormir">Antes de dormir</option>
      <option value="otro">Otro</option>
     </select></label>
@@ -148,7 +150,7 @@ const pad=n=>String(n).padStart(2,'0');
 const localNow=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())};
 const parseLocal=s=>{const m=/^(\d+)-(\d+)-(\d+)T(\d+):(\d+)/.exec(s||'');return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]):new Date(NaN)};
 const fmt=s=>{const d=parseLocal(s);return isNaN(d)?'':d.toLocaleString('es-MX',{weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})};
-const MOM={ayunas:'En ayunas',antes:'Antes de comer',despues:'2 h después de comer',dormir:'Antes de dormir',otro:'Otro'};
+const MOM={ayunas:'En ayunas',antes:'Antes de comer',desayuno:'Después de desayunar',despues:'Después de comer',cena:'Después de cenar',dormir:'Antes de dormir',otro:'Otro'};
 
 function clsP(s,d){
  if(s>180||d>120)return[3,'Crisis'];
@@ -160,7 +162,7 @@ function clsP(s,d){
 }
 function clsG(g,m){
  if(g<70)return['b','Baja'];
- if(m==='despues'){if(g>=200)return[3,'Alta'];if(g>=140)return[1,'Elevada'];return[0,'Normal']}
+ if(m==='desayuno'||m==='despues'||m==='cena'){if(g>=200)return[3,'Alta'];if(g>=140)return[1,'Elevada'];return[0,'Normal']}
  if(m==='ayunas'||m==='antes'){if(g>=126)return[3,'Alta'];if(g>=100)return[1,'Elevada'];return[0,'Normal']}
  if(g>=200)return[3,'Alta'];if(g>=140)return[1,'Elevada'];return[0,'Normal'];
 }
