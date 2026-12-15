@@ -104,8 +104,9 @@ li .d{font-size:13px;color:var(--mute)}
     <label>Diastólica<input id="dia" type="number" inputmode="numeric" min="30" max="160" placeholder="80"></label>
     <label>Pulso<input id="pul" type="number" inputmode="numeric" min="30" max="220" placeholder="70"></label>
    </div>
-   <div id="fg" class="row row2" hidden>
-    <label>Glucosa (mg/dL)<input id="glu" type="number" inputmode="numeric" min="20" max="600" placeholder="95"></label>
+   <div id="fg" class="row" hidden>
+    <label style="grid-column:1/-1">Glucosa (mg/dL)<input id="glu" type="number" inputmode="numeric" min="20" max="600" placeholder="95"></label>
+   </div>
     <label>Momento<select id="mom">
      <option value="ayunas">En ayunas</option>
      <option value="antes">Antes de comer</option>
@@ -115,7 +116,6 @@ li .d{font-size:13px;color:var(--mute)}
      <option value="dormir">Antes de dormir</option>
      <option value="otro">Otro</option>
     </select></label>
-   </div>
    <label>Fecha y hora<input id="fec" type="datetime-local"></label>
    <label>Nota (opcional)<textarea id="nota" maxlength="300" placeholder="Ej. después de caminar, olvidé la pastilla…"></textarea></label>
    <div class="acts">
@@ -212,7 +212,7 @@ function renderList(v){
  if(!v.length){$('list').innerHTML=`<li class="empty">${db?'Aún no hay mediciones en este periodo. Agrega la primera con el formulario.':'Sin conexión con la base de datos.'}</li>`;return}
  $('list').innerHTML=v.map(r=>{
   let val,c;
-  if(r.tipo==='presion'){c=clsP(r.sis,r.dia);val=`${esc(r.sis)}/${esc(r.dia)} <small>mmHg${r.pulso?' · pulso '+esc(r.pulso):''}</small>`}
+  if(r.tipo==='presion'){c=clsP(r.sis,r.dia);val=`${esc(r.sis)}/${esc(r.dia)} <small>mmHg${r.pulso?' · pulso '+esc(r.pulso):''}${r.momento?' · '+esc(MOM[r.momento]||r.momento):''}</small>`}
   else{c=clsG(r.glucosa,r.momento);val=`${esc(r.glucosa)} <small>mg/dL · ${esc(MOM[r.momento]||r.momento)}</small>`}
   const del=pendingDel===r.id;
   return `<li data-id="${esc(r.id)}"><div><div class="v">${val}</div><div class="d">${esc(fmt(r.fecha))}${r.nota?' · '+esc(r.nota):''}</div></div>
@@ -230,6 +230,7 @@ $('list').onclick=async e=>{
 };
 function startEdit(r){
  editId=r.id;
+ $('mom').value=r.momento||'otro';
  if(r.tipo==='presion'){$('sis').value=r.sis;$('dia').value=r.dia;$('pul').value=r.pulso||''}
  else{$('glu').value=r.glucosa;$('mom').value=r.momento}
  $('fec').value=r.fecha;fecEdited=true;$('nota').value=r.nota||'';
@@ -253,7 +254,7 @@ $('f').addEventListener('submit',async e=>{
   const s=+$('sis').value,di=+$('dia').value,p=+$('pul').value;
   if(!(s>=50&&s<=260&&di>=30&&di<=160)){say('Revisa la sistólica (50–260) y la diastólica (30–160).',1);return}
   if(di>=s){say('La diastólica debe ser menor que la sistólica.',1);return}
-  Object.assign(d,{sis:s,dia:di,pulso:p||null});
+  Object.assign(d,{sis:s,dia:di,pulso:p||null,momento:$('mom').value});
  }else{
   const g=+$('glu').value;
   if(!(g>=20&&g<=600)){say('Revisa el valor de glucosa (20–600 mg/dL).',1);return}
