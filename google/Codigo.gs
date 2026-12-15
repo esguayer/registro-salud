@@ -68,8 +68,9 @@ const API = {
     let fila;
     if (m.tipo === 'presion') {
       const s = entero(m.sis, 50, 260), d = entero(m.dia, 30, 160), p = m.pulso ? entero(m.pulso, 30, 220) : '';
-      if (s === null || d === null || p === null || d >= s) return { ok: false, error: 'valores' };
-      fila = [fecha, 'Presión', s, d, p, '', '', texto(m.nota)];
+      const mo = m.momento || 'otro';
+      if (s === null || d === null || p === null || d >= s || MOMENTOS.indexOf(mo) < 0) return { ok: false, error: 'valores' };
+      fila = [fecha, 'Presión', s, d, p, '', mo, texto(m.nota)];
     } else if (m.tipo === 'glucosa') {
       const g = entero(m.glucosa, 20, 600);
       if (g === null || MOMENTOS.indexOf(m.momento) < 0) return { ok: false, error: 'valores' };
