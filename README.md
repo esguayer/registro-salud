@@ -1,6 +1,6 @@
 # Mi presión y glucosa
 
-Registro personal de presión arterial (sistólica, diastólica, pulso) y glucosa (mg/dL, con momento: ayunas, antes o después de comer, antes de dormir). Es una PWA: se instala en el celular y en la PC desde GitHub Pages.
+Registro personal de presión arterial (sistólica, diastólica, pulso) y glucosa (mg/dL, con momento: ayunas, antes de comer, después de desayunar, comer o cenar, antes de dormir). Es una PWA: se instala en el celular y en la PC desde GitHub Pages.
 
 - Historial con clasificación orientativa (guías AHA para presión y ADA para glucosa), promedios y gráfica de 7, 30, 90 días o todo.
 - Editar y borrar mediciones.
