@@ -1,6 +1,6 @@
 // Registro de salud · guarda la app para que abra rápido. Siempre intenta primero la versión más nueva.
 // Al cambiar cualquier archivo, sube el número de VERSION.
-const VERSION = 'registro-salud-1';
+const VERSION = 'registro-salud-2';
 const ARCHIVOS = ['./', './index.html', './config.js', './manifest.webmanifest',
   './icons/icono-180.png', './icons/icono-192.png', './icons/icono-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS))); self.skipWaiting(); });
